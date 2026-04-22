@@ -1,0 +1,176 @@
+{
+  "name": "AI Agent Buah Kita",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Ridwan. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        -16
+      ],
+      "id": "fb8a1b0b-08b6-41f2-a290-d5be60bf114a",
+      "name": "When chat message received",
+      "webhookId": "2d4ccb0f-4a42-43c2-862f-af3915c434b3"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah asisten toko buah. Gunakan tool Google Sheets untuk mengecek harga dan ketersediaan buah. Jika stok habis, sarankan buah lain yang mirip. Bersikaplah ramah dan informatif."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        656,
+        -16
+      ],
+      "id": "6ba4bfd7-ce88-403f-8691-3b43507b45ca",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        192
+      ],
+      "id": "7e63e472-05d6-4a61-8579-44f44ada3e1e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        528,
+        192
+      ],
+      "id": "a887cdd3-e24e-4d60-8580-41faa393d39d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "XMZS2WlHZSTGSHCc",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "18nIfyaGqp4uzer29TIPgYt7mlcIHj4-_f9h2aGHa264",
+          "mode": "list",
+          "cachedResultName": "Daftar Harga Buah n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18nIfyaGqp4uzer29TIPgYt7mlcIHj4-_f9h2aGHa264/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 987008282,
+          "mode": "list",
+          "cachedResultName": "Daftar Harga Buah",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/18nIfyaGqp4uzer29TIPgYt7mlcIHj4-_f9h2aGHa264/edit#gid=987008282"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        816,
+        192
+      ],
+      "id": "4c049743-d810-4e2c-9fe4-d801dbdcbc95",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PyzKzQ4SEh2DT3Ra",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "77f9a2b9-7baf-433d-b0ee-6a668b244a5b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f657cdd814dc6db906e6be2989e99ebf275bc166c1c9fe52c5a20b0ceb118e7f"
+  },
+  "id": "WNlhFpa8vTPsUn7H",
+  "tags": []
+}
